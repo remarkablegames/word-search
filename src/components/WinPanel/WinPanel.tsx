@@ -1,4 +1,5 @@
 import { formatTime } from 'src/utils';
+import { hover, reaction } from 'websfx';
 
 interface WinPanelProps {
   wordCount: number;
@@ -23,7 +24,13 @@ export function WinPanel({ wordCount, elapsedMs, onPlayAgain }: WinPanelProps) {
       </p>
       <button
         className="mt-3 w-full cursor-pointer rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:focus-visible:ring-offset-slate-800"
-        onClick={onPlayAgain}
+        onClick={() => {
+          reaction();
+          onPlayAgain();
+        }}
+        onPointerEnter={() => {
+          hover();
+        }}
         type="button"
       >
         Play again

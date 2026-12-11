@@ -1,14 +1,22 @@
+import { useEffect } from 'react';
 import { PuzzleGrid } from 'src/components/PuzzleGrid';
 import { WinPanel } from 'src/components/WinPanel';
 import { WordList } from 'src/components/WordList';
 import { DIFFICULTIES, DIFFICULTY_CONFIG } from 'src/config';
 import { useWordSearchGame } from 'src/hooks';
+import { hover, reaction, success } from 'websfx';
 
 export function Game() {
   const game = useWordSearchGame();
   const totalWords = game.puzzle.words.length;
   const foundCount = game.foundWords.length;
   const progress = (foundCount / totalWords) * 100;
+
+  useEffect(() => {
+    if (game.status === 'won') {
+      success();
+    }
+  }, [game.status]);
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
@@ -48,9 +56,13 @@ export function Game() {
                         : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                     }`}
                     onClick={() => {
+                      reaction();
                       if (!isActive) {
                         game.setDifficulty(difficulty);
                       }
+                    }}
+                    onPointerEnter={() => {
+                      hover();
                     }}
                     type="button"
                   >
@@ -63,7 +75,13 @@ export function Game() {
 
           <button
             className="cursor-pointer rounded-full border border-slate-300 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600 dark:focus-visible:ring-offset-slate-800"
-            onClick={game.newPuzzle}
+            onClick={() => {
+              reaction();
+              game.newPuzzle();
+            }}
+            onPointerEnter={() => {
+              hover();
+            }}
             type="button"
           >
             New puzzle

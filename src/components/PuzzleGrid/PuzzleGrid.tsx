@@ -2,6 +2,7 @@ import type { KeyboardEvent, PointerEvent } from 'react';
 import { useRef, useState } from 'react';
 import type { FoundWord, Position, Puzzle } from 'src/types';
 import { getSelectionPath } from 'src/utils';
+import { hover, select } from 'websfx';
 
 interface PuzzleGridProps {
   puzzle: Puzzle;
@@ -127,6 +128,7 @@ export function PuzzleGrid({
       const origin = tapAnchor ?? dragStart;
       const end = dragPath[dragPath.length - 1];
       suppressClick.current = true;
+      select();
       onSelectWord(origin, end);
     }
 
@@ -147,6 +149,7 @@ export function PuzzleGrid({
     }
 
     setHovered(null);
+    select();
     onSelectCell(position);
   }
 
@@ -219,6 +222,11 @@ export function PuzzleGrid({
               }}
               onPointerDown={(event) => {
                 handlePointerDown(event, position);
+              }}
+              onPointerEnter={() => {
+                if (!dragStart) {
+                  hover();
+                }
               }}
               onPointerOver={() => {
                 handlePointerOver(position);
