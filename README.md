@@ -6,7 +6,7 @@
 
 [![build](https://github.com/remarkablegames/word-search/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/word-search/actions/workflows/build.yml)
 [![test](https://github.com/remarkablegames/word-search/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/word-search/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/remarkablegames/word-search/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/word-search)
+[![codecov](https://codecov.io/gh/remarkablegames/word-search/graph/badge.svg?token=Cn3VxfbcYf)](https://codecov.io/gh/remarkablegames/word-search)
 
 🔎 Search the letter grid for every hidden word. Words can run across, down, or diagonally. Find them all to win.
 
