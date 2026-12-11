@@ -112,6 +112,22 @@ describe('Game component', () => {
     ).toHaveAttribute('aria-valuetext', '1 of 3 words found');
   });
 
+  it('previews a hover chain before the last letter is clicked', async () => {
+    renderGame();
+    const user = userEvent.setup();
+
+    await user.click(getCell('Row 1, column 1: C'));
+    fireEvent.pointerOver(getCell('Row 1, column 3: T'));
+
+    expect(getCell('Row 1, column 2: A')).toHaveClass('bg-indigo-200');
+    expect(getCell('Row 1, column 3: T')).toHaveClass('bg-indigo-200');
+
+    await user.click(getCell('Row 1, column 3: T'));
+
+    expect(screen.getByText('Found CAT!')).toBeInTheDocument();
+    expect(screen.getByText('CAT')).toHaveClass('line-through');
+  });
+
   it('finds a word by dragging across it', () => {
     renderGame();
 

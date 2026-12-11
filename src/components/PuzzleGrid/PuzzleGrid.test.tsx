@@ -165,8 +165,10 @@ describe('PuzzleGrid component', () => {
     fireEvent.pointerDown(c, { button: 0 });
     fireEvent.pointerOver(a);
 
-    expect(c).toHaveAttribute('aria-pressed', 'true');
-    expect(a).toHaveAttribute('aria-pressed', 'true');
+    expect(c).toHaveClass('bg-indigo-600');
+    expect(a).toHaveClass('bg-indigo-600');
+    expect(c).toHaveAttribute('aria-pressed', 'false');
+    expect(a).toHaveAttribute('aria-pressed', 'false');
 
     fireEvent.pointerOver(t);
     fireEvent.pointerUp(t);
@@ -184,6 +186,60 @@ describe('PuzzleGrid component', () => {
     fireEvent.pointerUp(c);
     fireEvent.click(c);
     expect(onSelectCell).toHaveBeenCalledWith({ row: 0, col: 0 });
+  });
+
+  it('previews a horizontal hover chain from the selected letter', () => {
+    renderGrid({ selected: [{ row: 0, col: 0 }] });
+
+    const c = getCell('Row 1, column 1: C, selected');
+    const a = getCell('Row 1, column 2: A');
+    const t = getCell('Row 1, column 3: T');
+
+    fireEvent.pointerOver(a);
+
+    expect(c).toHaveClass('bg-indigo-600');
+    expect(a).toHaveClass('bg-indigo-200');
+    expect(a).toHaveAttribute('aria-pressed', 'false');
+    expect(t).not.toHaveClass('bg-indigo-200');
+
+    fireEvent.pointerOver(t);
+
+    expect(a).toHaveClass('bg-indigo-200');
+    expect(t).toHaveClass('bg-indigo-200');
+    expect(t).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.pointerOver(c);
+
+    expect(a).not.toHaveClass('bg-indigo-200');
+    expect(t).not.toHaveClass('bg-indigo-200');
+
+    fireEvent.pointerOver(t);
+    fireEvent.pointerOver(getCell('Row 4, column 2: Z'));
+
+    expect(t).not.toHaveClass('bg-indigo-200');
+
+    fireEvent.pointerLeave(
+      screen.getByRole('group', { name: 'Word search puzzle' }),
+    );
+
+    expect(a).not.toHaveClass('bg-indigo-200');
+    expect(t).not.toHaveClass('bg-indigo-200');
+  });
+
+  it('previews vertical and diagonal hover chains', () => {
+    const { unmount } = renderGrid({ selected: [{ row: 0, col: 0 }] });
+
+    fireEvent.pointerOver(getCell('Row 2, column 1: S'));
+
+    expect(getCell('Row 2, column 1: S')).toHaveClass('bg-indigo-200');
+
+    fireEvent.pointerOver(getCell('Row 4, column 4: L'));
+
+    expect(getCell('Row 2, column 2: U')).toHaveClass('bg-indigo-200');
+    expect(getCell('Row 3, column 3: O')).toHaveClass('bg-indigo-200');
+    expect(getCell('Row 4, column 4: L')).toHaveClass('bg-indigo-200');
+
+    unmount();
   });
 
   it('ignores a drag that does not form a straight line', () => {

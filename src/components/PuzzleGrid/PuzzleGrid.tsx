@@ -36,13 +36,24 @@ export function PuzzleGrid({
   onClearSelection,
 }: PuzzleGridProps) {
   const [focused, setFocused] = useState<Position>({ row: 0, col: 0 });
+  const [hovered, setHovered] = useState<Position | null>(null);
   const [dragStart, setDragStart] = useState<Position | null>(null);
   const [dragPath, setDragPath] = useState<Position[]>([]);
   const suppressClick = useRef(false);
   const cellRefs = useRef(new Map<string, HTMLButtonElement>());
 
-  const activePath = dragPath.length > 1 ? dragPath : selected;
-  const selectedKeys = new Set(activePath.map(getPositionKey));
+  const selectedKeys = new Set(selected.map(getPositionKey));
+  const dragKeys = new Set(
+    dragPath.length > 1 ? dragPath.map(getPositionKey) : [],
+  );
+  const tapAnchor = selected.length === 1 ? selected[0] : null;
+  const hoverPath =
+    dragStart === null && tapAnchor !== null && hovered !== null
+      ? getSelectionPath(tapAnchor, hovered)
+      : null;
+  const hoverKeys = new Set(
+    hoverPath && hoverPath.length > 1 ? hoverPath.map(getPositionKey) : [],
+  );
   const foundKeys = new Set(
     foundWords.flatMap(({ cells }) => cells.map(getPositionKey)),
   );
@@ -52,6 +63,7 @@ export function PuzzleGrid({
     position: Position,
   ) {
     suppressClick.current = false;
+    setHovered(null);
 
     if (event.key === 'Escape') {
       onClearSelection();
@@ -88,6 +100,8 @@ export function PuzzleGrid({
   }
 
   function handlePointerOver(position: Position) {
+    setHovered(position);
+
     if (!dragStart) {
       return;
     }
@@ -108,6 +122,7 @@ export function PuzzleGrid({
   }
 
   function handlePointerLeave() {
+    setHovered(null);
     setDragStart(null);
     setDragPath([]);
   }
@@ -118,6 +133,7 @@ export function PuzzleGrid({
       return;
     }
 
+    setHovered(null);
     onSelectCell(position);
   }
 
@@ -140,6 +156,8 @@ export function PuzzleGrid({
           const isFocused =
             focused.row === position.row && focused.col === position.col;
           const isSelected = selectedKeys.has(key);
+          const isDragPreview = dragKeys.has(key);
+          const isHoverPreview = !isSelected && hoverKeys.has(key);
           const isFound = foundKeys.has(key);
           const labels = [
             `Row ${String(position.row + 1)}, column ${String(
@@ -155,11 +173,14 @@ export function PuzzleGrid({
             labels.push('selected');
           }
 
-          const colorClasses = isSelected
-            ? 'bg-indigo-600 text-white shadow-sm'
-            : isFound
-              ? 'bg-amber-300 text-amber-950 dark:bg-amber-400 dark:text-amber-950'
-              : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600';
+          const colorClasses =
+            isSelected || isDragPreview
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : isHoverPreview
+                ? 'bg-indigo-200 text-indigo-950 ring-2 ring-indigo-400 ring-inset dark:bg-indigo-400/30 dark:text-indigo-50 dark:ring-indigo-400'
+                : isFound
+                  ? 'bg-amber-300 text-amber-950 dark:bg-amber-400 dark:text-amber-950'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600';
 
           return (
             <button
