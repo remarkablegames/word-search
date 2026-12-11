@@ -82,7 +82,7 @@ export function Game() {
               selected={game.selected}
             />
             <p
-              className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400"
+              className="mt-3 text-center text-sm text-slate-500 dark:text-slate-400"
               id="puzzle-instructions"
             >
               Select the first and last letter of a word. Words can run across,
