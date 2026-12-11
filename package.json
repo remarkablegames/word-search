@@ -17,7 +17,8 @@
   "dependencies": {
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "tailwindcss": "4.3.5"
+    "tailwindcss": "4.3.5",
+    "websfx": "1.1.0"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
