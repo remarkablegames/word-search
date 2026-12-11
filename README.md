@@ -20,6 +20,12 @@ Or download for desktop:
 - [macOS](https://github.com/remarkablegames/word-search/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/word-search/releases/latest/download/linux.zip)
 
+## How to Play
+
+Choose **Easy**, **Normal**, or **Hard**, then select the first and last letter of a hidden word. Words can run across, down, or diagonally. Found words are checked off the list, and the puzzle is complete when every word is found.
+
+Use the arrow keys to move around the grid and <kbd>Enter</kbd> or <kbd>Space</kbd> to select letters. Press <kbd>Escape</kbd> to cancel a selection.
+
 ## Prerequisites
 
 [nvm](https://github.com/nvm-sh/nvm#installing-and-updating):

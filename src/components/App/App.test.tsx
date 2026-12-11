@@ -1,32 +1,42 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import type { Puzzle } from 'src/types';
+import { createPuzzle } from 'src/utils';
 
 import { App } from '.';
 
+vi.mock('src/utils/createPuzzle', () => ({
+  createPuzzle: vi.fn(),
+}));
+
+const mockCreatePuzzle = vi.mocked(createPuzzle);
+
+const puzzle: Puzzle = {
+  difficulty: 'normal',
+  size: 5,
+  grid: [
+    ['C', 'A', 'T', 'Q', 'R'],
+    ['S', 'U', 'V', 'W', 'X'],
+    ['M', 'D', 'O', 'G', 'Y'],
+    ['A', 'Z', 'P', 'L', 'B'],
+    ['P', 'H', 'K', 'N', 'J'],
+  ],
+  words: ['CAT', 'DOG', 'MAP'],
+};
+
 describe('App component', () => {
-  it('renders without crashing', () => {
+  it('renders the word search game', () => {
+    mockCreatePuzzle.mockReturnValue(puzzle);
+
     render(<App />);
 
-    const heading = screen.getByRole('heading', { level: 1 });
-    expect(heading).toBeVisible();
-
-    const button = screen.getByRole('button', { name: /count is 0/i });
-    expect(button).toBeVisible();
-
-    const images = screen.getAllByRole('img');
-    expect(images).toHaveLength(3);
-  });
-
-  it('button click increments count', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    const button = screen.getByRole('button', { name: /count is 0/i });
-
-    await user.click(button);
-    expect(button).toHaveTextContent('count is 1');
-
-    await user.click(button);
-    expect(button).toHaveTextContent('count is 2');
+    expect(
+      screen.getByRole('heading', { level: 1, name: /word search/i }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole('group', { name: 'Word search puzzle' }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole('heading', { name: 'Words to find' }),
+    ).toBeVisible();
   });
 });
