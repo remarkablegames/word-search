@@ -37,22 +37,30 @@ export function PuzzleGrid({
 }: PuzzleGridProps) {
   const [focused, setFocused] = useState<Position>({ row: 0, col: 0 });
   const [hovered, setHovered] = useState<Position | null>(null);
+  const [keyboardMode, setKeyboardMode] = useState(false);
   const [dragStart, setDragStart] = useState<Position | null>(null);
   const [dragPath, setDragPath] = useState<Position[]>([]);
   const suppressClick = useRef(false);
   const cellRefs = useRef(new Map<string, HTMLButtonElement>());
 
   const selectedKeys = new Set(selected.map(getPositionKey));
-  const dragKeys = new Set(
-    dragPath.length > 1 ? dragPath.map(getPositionKey) : [],
-  );
   const tapAnchor = selected.length === 1 ? selected[0] : null;
+  const dragOrigin = tapAnchor ?? dragStart;
+  const isDragging = dragStart !== null;
   const hoverPath =
-    dragStart === null && tapAnchor !== null && hovered !== null
+    !isDragging && tapAnchor !== null && hovered !== null
       ? getSelectionPath(tapAnchor, hovered)
       : null;
-  const hoverKeys = new Set(
-    hoverPath && hoverPath.length > 1 ? hoverPath.map(getPositionKey) : [],
+  const focusPath =
+    !isDragging && tapAnchor !== null && keyboardMode
+      ? getSelectionPath(tapAnchor, focused)
+      : null;
+  const previewPath = isDragging ? dragPath : (hoverPath ?? focusPath);
+  const anchorKey = dragOrigin ? getPositionKey(dragOrigin) : null;
+  const previewKeys = new Set(
+    previewPath && previewPath.length > 1
+      ? previewPath.map(getPositionKey)
+      : [],
   );
   const foundKeys = new Set(
     foundWords.flatMap(({ cells }) => cells.map(getPositionKey)),
@@ -64,6 +72,7 @@ export function PuzzleGrid({
   ) {
     suppressClick.current = false;
     setHovered(null);
+    setKeyboardMode(true);
 
     if (event.key === 'Escape') {
       onClearSelection();
@@ -95,26 +104,30 @@ export function PuzzleGrid({
     }
 
     suppressClick.current = false;
+    setKeyboardMode(false);
     setDragStart(position);
     setDragPath([]);
   }
 
   function handlePointerOver(position: Position) {
+    setKeyboardMode(false);
     setHovered(position);
 
     if (!dragStart) {
       return;
     }
 
-    const path = getSelectionPath(dragStart, position);
+    const origin = tapAnchor ?? dragStart;
+    const path = getSelectionPath(origin, position);
     setDragPath(path && path.length > 1 ? path : []);
   }
 
   function handlePointerUp() {
     if (dragStart && dragPath.length > 1) {
+      const origin = tapAnchor ?? dragStart;
       const end = dragPath[dragPath.length - 1];
       suppressClick.current = true;
-      onSelectWord(dragStart, end);
+      onSelectWord(origin, end);
     }
 
     setDragStart(null);
@@ -156,8 +169,8 @@ export function PuzzleGrid({
           const isFocused =
             focused.row === position.row && focused.col === position.col;
           const isSelected = selectedKeys.has(key);
-          const isDragPreview = dragKeys.has(key);
-          const isHoverPreview = !isSelected && hoverKeys.has(key);
+          const isAnchor = key === anchorKey;
+          const isPreview = !isSelected && !isAnchor && previewKeys.has(key);
           const isFound = foundKeys.has(key);
           const labels = [
             `Row ${String(position.row + 1)}, column ${String(
@@ -174,9 +187,9 @@ export function PuzzleGrid({
           }
 
           const colorClasses =
-            isSelected || isDragPreview
+            isSelected || isAnchor
               ? 'bg-indigo-600 text-white shadow-sm'
-              : isHoverPreview
+              : isPreview
                 ? 'bg-indigo-200 text-indigo-950 ring-2 ring-indigo-400 ring-inset dark:bg-indigo-400/30 dark:text-indigo-50 dark:ring-indigo-400'
                 : isFound
                   ? 'bg-amber-300 text-amber-950 dark:bg-amber-400 dark:text-amber-950'

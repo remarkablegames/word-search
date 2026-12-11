@@ -166,7 +166,7 @@ describe('PuzzleGrid component', () => {
     fireEvent.pointerOver(a);
 
     expect(c).toHaveClass('bg-indigo-600');
-    expect(a).toHaveClass('bg-indigo-600');
+    expect(a).toHaveClass('bg-indigo-200');
     expect(c).toHaveAttribute('aria-pressed', 'false');
     expect(a).toHaveAttribute('aria-pressed', 'false');
 
@@ -240,6 +240,62 @@ describe('PuzzleGrid component', () => {
     expect(getCell('Row 4, column 4: L')).toHaveClass('bg-indigo-200');
 
     unmount();
+  });
+
+  it('previews a keyboard chain from the selected letter', async () => {
+    const user = userEvent.setup();
+    const { onSelectCell } = renderGrid({ selected: [{ row: 0, col: 0 }] });
+
+    await user.tab();
+
+    expect(getCell('Row 1, column 1: C, selected')).toHaveFocus();
+
+    await user.keyboard('{ArrowRight}');
+
+    expect(getCell('Row 1, column 2: A')).toHaveFocus();
+    expect(getCell('Row 1, column 2: A')).toHaveClass('bg-indigo-200');
+    expect(getCell('Row 1, column 1: C, selected')).toHaveClass(
+      'bg-indigo-600',
+    );
+
+    await user.keyboard('{ArrowRight}');
+
+    expect(getCell('Row 1, column 2: A')).toHaveClass('bg-indigo-200');
+    expect(getCell('Row 1, column 3: T')).toHaveClass('bg-indigo-200');
+
+    await user.keyboard('{ArrowDown}');
+
+    expect(getCell('Row 1, column 2: A')).not.toHaveClass('bg-indigo-200');
+    expect(getCell('Row 1, column 3: T')).not.toHaveClass('bg-indigo-200');
+    expect(getCell('Row 2, column 3: V')).toHaveFocus();
+
+    await user.keyboard('{Enter}');
+
+    expect(onSelectCell).toHaveBeenCalledWith({ row: 1, col: 2 });
+  });
+
+  it('drags from the selected letter when one is active', () => {
+    const { onSelectCell, onSelectWord } = renderGrid({
+      selected: [{ row: 0, col: 0 }],
+    });
+
+    fireEvent.pointerDown(getCell('Row 1, column 3: T'), { button: 0 });
+    fireEvent.pointerOver(getCell('Row 2, column 2: U'));
+
+    expect(getCell('Row 1, column 1: C, selected')).toHaveClass(
+      'bg-indigo-600',
+    );
+    expect(getCell('Row 1, column 3: T')).not.toHaveClass('bg-indigo-600');
+    expect(getCell('Row 2, column 2: U')).toHaveClass('bg-indigo-200');
+
+    fireEvent.pointerOver(getCell('Row 3, column 3: O'));
+    fireEvent.pointerUp(getCell('Row 3, column 3: O'));
+
+    expect(onSelectWord).toHaveBeenCalledWith(
+      { row: 0, col: 0 },
+      { row: 2, col: 2 },
+    );
+    expect(onSelectCell).not.toHaveBeenCalled();
   });
 
   it('ignores a drag that does not form a straight line', () => {

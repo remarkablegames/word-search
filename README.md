@@ -8,7 +8,7 @@
 [![test](https://github.com/remarkablegames/word-search/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/word-search/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/remarkablegames/word-search/graph/badge.svg?token=Cn3VxfbcYf)](https://codecov.io/gh/remarkablegames/word-search)
 
-🔎 Search the letter grid for every hidden word. Words can run across, down, or diagonally. Find them all to win.
+🔎 Search the letter grid for every hidden word. Words can run across, down, or diagonally. Find them all to win!
 
 Play in your browser:
 
@@ -22,9 +22,13 @@ Or download for desktop:
 
 ## How to Play
 
-Choose **Easy**, **Normal**, or **Hard**, then select the first and last letter of a hidden word. Words can run across, down, or diagonally. After selecting the first letter, hover over another letter to preview the chain before clicking the last letter. Found words are checked off the list, and the puzzle is complete when every word is found.
-
-Use the arrow keys to move around the grid and <kbd>Enter</kbd> or <kbd>Space</kbd> to select letters. Press <kbd>Escape</kbd> to cancel a selection.
+- Choose **Easy**, **Normal**, or **Hard**.
+- Select the first and last letter of a hidden word.
+- Words can run across, down, or diagonally.
+- After selecting the first letter, hover over another letter, drag from the selected letter, or move the keyboard focus with the arrow keys to preview the chain before selecting the last letter.
+  - Use the arrow keys to move around the grid and <kbd>Enter</kbd> or <kbd>Space</kbd> to select letters.
+  - Press <kbd>Escape</kbd> to cancel a selection.
+- Found words are checked off the list, and the puzzle is complete when every word is found.
 
 ## Prerequisites
 
