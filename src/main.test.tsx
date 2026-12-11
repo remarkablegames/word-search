@@ -23,7 +23,7 @@ describe('main entry point', () => {
     vi.clearAllMocks();
   });
 
-  it('creates root and renders App', () => {
+  it('creates root and renders Game', () => {
     return import('./main').then(() => {
       expect(mockCreateRoot).toHaveBeenCalledWith(
         document.getElementById('root'),
