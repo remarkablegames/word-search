@@ -22,13 +22,17 @@ Or download for desktop:
 
 ## How to Play
 
-- Choose **Easy**, **Normal**, or **Hard**.
-- Select the first and last letter of a hidden word.
-- Words can run across, down, or diagonally.
-- After selecting the first letter, hover over another letter, drag from the selected letter, or move the keyboard focus with the arrow keys to preview the chain before selecting the last letter.
-  - Use the arrow keys to move around the grid and <kbd>Enter</kbd> or <kbd>Space</kbd> to select letters.
-  - Press <kbd>Escape</kbd> to cancel a selection.
-- Found words are checked off the list, and the puzzle is complete when every word is found.
+- Choose **Easy**, **Normal**, or **Hard**
+- Select the first and last letter of a hidden word
+- Words can run across, down, or diagonally
+- After selecting the first letter, hover over another letter, drag from the selected letter, or move the keyboard focus with the arrow keys to preview the chain before selecting the last letter
+  - Use the arrow keys to move around the grid and <kbd>Enter</kbd> or <kbd>Space</kbd> to select letters
+  - Press <kbd>Escape</kbd> to cancel a selection
+- Found words are checked off the list, and the puzzle is complete when every word is found
+
+## Credits
+
+- Sound effects from [websfx](https://github.com/remarkablemark/websfx)
 
 ## Prerequisites
 
