@@ -73,6 +73,14 @@ describe('PuzzleGrid component', () => {
     expect(onSelectCell).toHaveBeenCalledWith({ row: 2, col: 0 });
   });
 
+  it('clears the selection when the active cell is clicked again', () => {
+    const { onSelectCell } = renderGrid({ selected: [{ row: 0, col: 0 }] });
+
+    fireEvent.click(getCell('Row 1, column 1: C, selected'));
+
+    expect(onSelectCell).toHaveBeenCalledWith({ row: 0, col: 0 });
+  });
+
   it('marks selected and found cells for assistive technology', () => {
     renderGrid({
       selected: [{ row: 1, col: 1 }],

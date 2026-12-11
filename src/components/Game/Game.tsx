@@ -4,7 +4,14 @@ import { WinPanel } from 'src/components/WinPanel';
 import { WordList } from 'src/components/WordList';
 import { DIFFICULTIES, DIFFICULTY_CONFIG } from 'src/config';
 import { useWordSearchGame } from 'src/hooks';
-import { hover, reaction, success } from 'websfx';
+import {
+  cancel,
+  deselect,
+  hover,
+  notification,
+  reaction,
+  success,
+} from 'websfx';
 
 export function Game() {
   const game = useWordSearchGame();
@@ -17,6 +24,22 @@ export function Game() {
       success();
     }
   }, [game.status]);
+
+  useEffect(() => {
+    if (game.foundWords.length > 0) {
+      notification();
+    }
+  }, [game.foundWords.length]);
+
+  useEffect(() => {
+    if (
+      game.message === 'No word found. Try again.' ||
+      game.message === 'Words must run in a straight line.' ||
+      game.message.endsWith('is already found.')
+    ) {
+      cancel();
+    }
+  }, [game.anchor, game.message]);
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
@@ -56,10 +79,13 @@ export function Game() {
                         : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                     }`}
                     onClick={() => {
-                      reaction();
-                      if (!isActive) {
-                        game.setDifficulty(difficulty);
+                      if (isActive) {
+                        deselect();
+                        return;
                       }
+
+                      reaction();
+                      game.setDifficulty(difficulty);
                     }}
                     onPointerEnter={() => {
                       hover();

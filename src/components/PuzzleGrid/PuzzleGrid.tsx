@@ -2,7 +2,7 @@ import type { KeyboardEvent, PointerEvent } from 'react';
 import { useRef, useState } from 'react';
 import type { FoundWord, Position, Puzzle } from 'src/types';
 import { getSelectionPath } from 'src/utils';
-import { hover, select } from 'websfx';
+import { deselect, hover, select } from 'websfx';
 
 interface PuzzleGridProps {
   puzzle: Puzzle;
@@ -76,6 +76,7 @@ export function PuzzleGrid({
     setKeyboardMode(true);
 
     if (event.key === 'Escape') {
+      deselect();
       onClearSelection();
       return;
     }
@@ -149,7 +150,13 @@ export function PuzzleGrid({
     }
 
     setHovered(null);
-    select();
+
+    if (selectedKeys.has(getPositionKey(position))) {
+      deselect();
+    } else {
+      select();
+    }
+
     onSelectCell(position);
   }
 
@@ -224,9 +231,7 @@ export function PuzzleGrid({
                 handlePointerDown(event, position);
               }}
               onPointerEnter={() => {
-                if (!dragStart) {
-                  hover();
-                }
+                hover();
               }}
               onPointerOver={() => {
                 handlePointerOver(position);
