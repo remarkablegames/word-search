@@ -207,7 +207,7 @@ export function PuzzleGrid({
               }}
               aria-label={labels.join(', ')}
               aria-pressed={isSelected}
-              className={`flex aspect-square items-center justify-center rounded-md text-sm leading-none font-bold uppercase transition-colors focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-none sm:rounded-lg sm:text-base md:text-lg dark:focus-visible:ring-offset-slate-800 ${colorClasses}`}
+              className={`flex aspect-square cursor-pointer items-center justify-center rounded-md text-sm leading-none font-bold uppercase transition-colors focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-none sm:rounded-lg sm:text-base md:text-lg dark:focus-visible:ring-offset-slate-800 ${colorClasses}`}
               onClick={() => {
                 handleClick(position);
               }}
