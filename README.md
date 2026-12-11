@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="public/logo.svg" width="100" alt="Vite React Tailwind Template">
+  <img src="public/logo.svg" width="100" alt="Word Search">
 </p>
 
 # Word Search
 
-[![build](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml)
-[![test](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/remarkablegames/vite-react-tailwind-template/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/vite-react-tailwind-template)
+[![build](https://github.com/remarkablegames/word-search/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/word-search/actions/workflows/build.yml)
+[![test](https://github.com/remarkablegames/word-search/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/word-search/actions/workflows/test.yml)
+[![codecov](https://codecov.io/gh/remarkablegames/word-search/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/word-search)
 
-⚡ Vite React Tailwind Template
+🔎 Search the letter grid for every hidden word. Words can run across, down, or diagonally. Find them all to win.
 
 Play in your browser:
 
-- [remarkablegames](https://remarkablegames.org/vite-react-tailwind-template/)
+- [remarkablegames](https://remarkablegames.org/word-search/)
 
 Or download for desktop:
 
-- [Windows](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/windows.zip)
-- [macOS](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/macos.zip)
-- [Linux](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/linux.zip)
+- [Windows](https://github.com/remarkablegames/word-search/releases/latest/download/windows.zip)
+- [macOS](https://github.com/remarkablegames/word-search/releases/latest/download/macos.zip)
+- [Linux](https://github.com/remarkablegames/word-search/releases/latest/download/linux.zip)
 
 ## Prerequisites
 
@@ -33,8 +33,8 @@ brew install nvm
 Clone the repository:
 
 ```sh
-git clone https://github.com/remarkablegames/vite-react-tailwind-template.git
-cd vite-react-tailwind-template
+git clone https://github.com/remarkablegames/word-search.git
+cd word-search
 ```
 
 Install the dependencies:

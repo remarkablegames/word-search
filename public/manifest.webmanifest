@@ -1,7 +1,7 @@
 {
-  "name": "Vite React Tailwind Template",
-  "short_name": "Vite React Tailwind Template",
-  "description": "Vite React Tailwind Template",
+  "name": "Word Search",
+  "short_name": "Word Search",
+  "description": "🔎 Search the letter grid for every hidden word.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
