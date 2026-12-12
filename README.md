@@ -12,6 +12,8 @@
 
 Play in your browser:
 
+- [Wavedash](https://wavedash.com/games/word-searches)
+- [itch.io](https://remarkablegames.itch.io/word-search)
 - [remarkablegames](https://remarkablegames.org/word-search/)
 
 Or download for desktop:
