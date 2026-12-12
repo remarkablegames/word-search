@@ -1,18 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <title>Word Search</title>
-  <rect width="100" height="100" rx="22" fill="#4f46e5" />
-  <path
-    d="M61 61 80 80"
-    stroke="#ffffff"
-    stroke-width="11"
-    stroke-linecap="round"
-  />
-  <circle
-    cx="42"
-    cy="42"
-    r="26"
-    fill="#6366f1"
-    stroke="#ffffff"
-    stroke-width="10"
-  />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#4f46e5" rx="22"/><path stroke="#fff" stroke-linecap="round" stroke-width="11" d="m61 61 19 19"/><circle cx="42" cy="42" r="26" fill="#6366f1" stroke="#fff" stroke-width="10"/></svg>
