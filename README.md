@@ -22,15 +22,31 @@ Or download for desktop:
 - [macOS](https://github.com/remarkablegames/word-search/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/word-search/releases/latest/download/linux.zip)
 
+Read the [blog post](https://remarkablegames.org/posts/word-search/).
+
 ## How to Play
 
 - Choose **Easy**, **Normal**, or **Hard**
 - Select the first and last letter of a hidden word
 - Words can run across, down, or diagonally
-- After selecting the first letter, hover over another letter, drag from the selected letter, or move the keyboard focus with the arrow keys to preview the chain before selecting the last letter
+- After selecting the first letter, hover over another letter, drag across the grid, or use the arrow keys to preview the chain before selecting the last letter
   - Use the arrow keys to move around the grid and <kbd>Enter</kbd> or <kbd>Space</kbd> to select letters
   - Press <kbd>Escape</kbd> to cancel a selection
 - Found words are checked off the list, and the puzzle is complete when every word is found
+
+## Features
+
+- Three difficulties:
+  - **Easy**: 8×8 grid, 6 words, across and down only
+  - **Normal**: 10×10 grid, 8 words, all eight directions
+  - **Hard**: 12×12 grid, 10 words, all eight directions
+- One 285-word pool of 3–8 letter words shared by every difficulty
+- Live chain previews for hover, drag, and keyboard selections
+- Found words highlighted in the grid and checked off the list
+- A completion timer that shows upon finish
+- Responsive layout with dark mode support
+- Mouse, touch, and keyboard controls
+- Synthesized sound effects
 
 ## Credits
 
